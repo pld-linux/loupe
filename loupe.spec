@@ -2,14 +2,15 @@
 Summary:	GNOME image viewer
 Summary(pl.UTF-8):	Przeglądarka obrazów dla GNOME
 Name:		loupe
-Version:	48.1
+Version:	48.2
 Release:	1
 License:	GPL v3+
 Group:		X11/Applications/Graphics
 Source0:	https://download.gnome.org/sources/loupe/48/%{name}-%{version}.tar.xz
-# Source0-md5:	b2f0260c46edfa31eaf03145ca3648f8
+# Source0-md5:	7c8500ef7ff206f745ed5c1facb14b8d
+%define	crates_version	48.1
 # cargo vendor-filterer --platform='*-unknown-linux-*' --tier=2 --features x11
-Source1:	%{name}-vendor-%{version}.tar.xz
+Source1:	%{name}-vendor-%{crates_version}.tar.xz
 # Source1-md5:	290f1f103c2dca3b6bade61fc95f81dc
 Patch0:		%{name}-x32.patch
 URL:		https://gitlab.gnome.org/GNOME/loupe
@@ -49,7 +50,8 @@ Loupe to przeglądarka obrazów napisana z użyciem GTK 4, Libadwaita
 oraz języka Rust.
 
 %prep
-%setup -q -b1
+%setup -q -a1
+%{__mv} %{name}-%{crates_version}/vendor .
 %ifarch x32
 %patch -P0 -p1
 %endif
