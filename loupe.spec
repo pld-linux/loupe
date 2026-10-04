@@ -40,9 +40,6 @@ Requires:	libseccomp >= 2.5.0
 ExclusiveArch:	%{rust_arches}
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
-# debugsource packages don't support rust (or require adding some flags to rust/cargo)
-%define		_debugsource_packages	0
-
 %description
 Loupe is an image viewer application written with GTK 4, Libadwaita
 and Rust.
