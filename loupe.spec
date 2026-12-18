@@ -2,16 +2,16 @@
 Summary:	GNOME image viewer
 Summary(pl.UTF-8):	Przeglądarka obrazów dla GNOME
 Name:		loupe
-Version:	50.0
+Version:	51.2
 Release:	1
 License:	GPL v3+
 Group:		X11/Applications/Graphics
-Source0:	https://download.gnome.org/sources/loupe/50/%{name}-%{version}.tar.xz
-# Source0-md5:	f7cbb728a7343af645f76b1f3ec1d743
-%define	crates_version	50.0
+Source0:	https://download.gnome.org/sources/loupe/51/%{name}-%{version}.tar.xz
+# Source0-md5:	9d3e8bd0ffad44878942453724bc92d4
+%define	crates_version	%{version}
 # cargo vendor-filterer --platform='*-unknown-linux-*' --tier=2 --features x11
 Source1:	%{name}-vendor-%{crates_version}.tar.xz
-# Source1-md5:	29d60c65033aac09b83fd3511c80580f
+# Source1-md5:	37c947624f3c7393624736a62de140de
 Patch0:		%{name}-x32.patch
 URL:		https://gitlab.gnome.org/GNOME/loupe
 BuildRequires:	cargo
@@ -24,7 +24,7 @@ BuildRequires:	libseccomp-devel >= 2.5.0
 BuildRequires:	meson >= 0.59.0
 BuildRequires:	ninja >= 1.5
 BuildRequires:	rpmbuild(macros) >= 2.042
-BuildRequires:	rust >= 1.92
+BuildRequires:	rust >= 1.93
 BuildRequires:	tar >= 1:1.22
 BuildRequires:	xz
 Requires(post,postun):	desktop-file-utils
